@@ -2,12 +2,10 @@
 #include <string>
 #include <vector>
 #include <unordered_map>
-#include <algorithm> // find
+#include <algorithm> 
 using namespace std;
 
-// =============================
-// 레시피 클래스
-// =============================
+
 struct Recipe {
     string potionName;
     vector<string> ingredients;
@@ -27,9 +25,7 @@ struct Recipe {
     }
 };
 
-// =============================
-// 연금술 공방 관리 클래스
-// =============================
+
 class AlchemyWorkshop {
 private:
     unordered_map<string, Recipe> recipes;
@@ -75,13 +71,10 @@ public:
     }
 };
 
-// =============================
-// 메인 함수 (테스트용)
-// =============================
+
 int main() {
     AlchemyWorkshop workshop;
 
-    // 레시피 등록 (모든 포션에 "물" 추가됨)
     workshop.addRecipe("체력 포션", { "빨간허브", "약초", "물" });
     workshop.addRecipe("마나 포션", { "파란허브", "약초", "물" });
     workshop.addRecipe("포이즌 포션", { "광석", "약초", "물" });
@@ -96,8 +89,9 @@ int main() {
     workshop.searchByIngredient("약초");
     workshop.searchByIngredient("불사조 깃털");
     workshop.searchByIngredient("용의불꽃");
-    workshop.searchByIngredient("물");  // ✅ 공통 재료 검색 테스트
+    workshop.searchByIngredient("물");  
     workshop.searchByIngredient("");
 
     return 0;
+
 }
